@@ -1,0 +1,13 @@
+services:
+  datalens:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      DATALENS_AI_PROVIDER: ${DATALENS_AI_PROVIDER:-groq}
+      DATALENS_API_KEY: ${DATALENS_API_KEY:-}
+      DATALENS_DEFAULT_MODEL: ${DATALENS_DEFAULT_MODEL:-openai/gpt-oss-20b}
+      DATALENS_INTERPRETER_MODEL: ${DATALENS_INTERPRETER_MODEL:-}
+      DATALENS_REPORT_MODEL: ${DATALENS_REPORT_MODEL:-}
