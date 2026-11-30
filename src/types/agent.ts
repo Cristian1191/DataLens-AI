@@ -21,6 +21,10 @@ export interface AgentStep {
   detail?: string;
   status: StepStatus;
   durationMs?: number;
+  provider?: string;
+  model?: string;
+  tokens?: number;
+  retries?: number;
 }
 
 export interface Citation {

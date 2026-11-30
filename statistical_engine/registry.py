@@ -63,16 +63,20 @@ EXECUTION_REGISTRY: Dict[str, Dict[str, Any]] = {
     "py_stats_linear_regression_ols": {
         "name": "Regresión Lineal OLS",
         "category": "regression",
-        "module": "statistical_engine.methods.regression",
+        "module": None,
         "func": "run_linear_regression_ols",
         "min_n": 20,
+        "enabled": False,
+        "status": "not_implemented",
     },
     "py_stats_chi_square_independence": {
         "name": "Chi-Cuadrado de Independencia",
         "category": "categorical",
-        "module": "statistical_engine.methods.categorical",
+        "module": None,
         "func": "run_chi_square_independence",
         "min_n": 20,
+        "enabled": False,
+        "status": "not_implemented",
     },
     "py_stats_time_series_trend": {
         "name": "Análisis de Tendencia Temporal",

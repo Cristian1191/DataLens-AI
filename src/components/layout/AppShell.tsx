@@ -2,25 +2,33 @@ import React from 'react';
 
 interface AppShellProps {
   leftSidebar: React.ReactNode;
+  topbar?: React.ReactNode;
   reportCanvas: React.ReactNode;
-  rightAgentPanel: React.ReactNode;
+  bottomConsole?: React.ReactNode;
+  rightAgentPanel?: React.ReactNode;
 }
 
 export const AppShell: React.FC<AppShellProps> = ({
   leftSidebar,
+  topbar,
   reportCanvas,
+  bottomConsole,
   rightAgentPanel,
 }) => {
   return (
-    <div className="h-screen w-screen overflow-hidden flex bg-[#191919] text-[#F3F4F6] font-sans">
-      {/* 1. Left Sidebar (Collapsible 240px -> 64px) */}
+    <div className="h-screen w-screen overflow-hidden flex bg-background text-foreground font-sans">
       {leftSidebar}
 
-      {/* 2. Central Canvas (flex-1 Report Canvas) */}
-      {reportCanvas}
+      <div className="flex-1 min-w-0 h-full flex flex-col overflow-hidden">
+        {topbar}
 
-      {/* 3. Right Agent Panel (400px Collapsible/Resizable) */}
-      {rightAgentPanel}
+        <div className="flex-1 min-h-0 flex overflow-hidden">
+          {reportCanvas}
+          {rightAgentPanel}
+        </div>
+
+        {bottomConsole}
+      </div>
     </div>
   );
 };
